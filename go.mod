@@ -4,9 +4,9 @@ go 1.27
 
 require (
 	ganigeorgiev.com/pocketbase/ozzo-validation/v4 v4.4.1
-	ganigeorgiev.com/pocketbase/pocketbase v0.43.0
+	ganigeorgiev.com/pocketbase/pocketbase v0.43.1
 	github.com/velastack/pocketbase-oauth v0.1.0
-	github.com/velastack/pocketbase-openworkflow v0.3.0
+	github.com/velastack/pocketbase-openworkflow v0.3.1
 	github.com/velastack/pocketbase-whatsapp v0.4.0
 )
 
@@ -36,7 +36,7 @@ require (
 	github.com/spf13/cast v1.10.0 // indirect
 	github.com/spf13/cobra v1.10.2 // indirect
 	github.com/spf13/pflag v1.1.0 // indirect
-	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/crypto v0.60.0 // indirect
 	golang.org/x/image v0.48.0 // indirect
 	golang.org/x/net v0.63.0 // indirect
 	golang.org/x/oauth2 v0.38.0 // indirect
@@ -46,5 +46,5 @@ require (
 	modernc.org/libc v1.80.1 // indirect
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.12.1 // indirect
-	modernc.org/sqlite v1.62.0 // indirect
+	modernc.org/sqlite v1.64.0 // indirect
 )
