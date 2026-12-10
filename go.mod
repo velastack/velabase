@@ -6,7 +6,7 @@ require (
 	ganigeorgiev.com/pocketbase/ozzo-validation/v4 v4.4.1
 	ganigeorgiev.com/pocketbase/pocketbase v0.43.1
 	github.com/velastack/pocketbase-oauth v0.1.0
-	github.com/velastack/pocketbase-openworkflow v0.3.1
+	github.com/velastack/pocketbase-openworkflow v0.4.0
 	github.com/velastack/pocketbase-whatsapp v0.4.0
 )
 
