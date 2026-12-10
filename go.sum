@@ -85,8 +85,8 @@ github.com/stretchr/testify v1.8.0 h1:pSgiaMZlXftHpm5L7V1+rVB+AZJydKsMxsQBIJw4PK
 github.com/stretchr/testify v1.8.0/go.mod h1:yNjHg4UonilssWZ8iaSj1OCr/vHnekPRkoO+kdMU+MU=
 github.com/velastack/pocketbase-oauth v0.1.0 h1:gvTmmTEFat9We+BVKc9txOLbkb7Z4G6AGk864Upyokk=
 github.com/velastack/pocketbase-oauth v0.1.0/go.mod h1:bgpfIUpOZl/CtPw+R+lAKRLWA/JEavTdoePId1TQJ64=
-github.com/velastack/pocketbase-openworkflow v0.3.1 h1:haGuQ+jV6TCh72d90c7QueA8jkX1IhyA+Os+vUXQzMw=
-github.com/velastack/pocketbase-openworkflow v0.3.1/go.mod h1:B7g8PeUkNN29RyeeXhlMqnqtjC3+HR1iaRQIpMMLZ0g=
+github.com/velastack/pocketbase-openworkflow v0.4.0 h1:8Fs7Ys045yjawG0U0CSyihxRXjYNBaoawPheDsI8fog=
+github.com/velastack/pocketbase-openworkflow v0.4.0/go.mod h1:B7g8PeUkNN29RyeeXhlMqnqtjC3+HR1iaRQIpMMLZ0g=
 github.com/velastack/pocketbase-whatsapp v0.4.0 h1:YRCwe53Bk5a5Rcvz10CbAxFi0QjkelrnK9KqmrQ+iOM=
 github.com/velastack/pocketbase-whatsapp v0.4.0/go.mod h1:lGHDw0r7o5HtHP6IbFUIg+rVxprY+sGND6tHf7ODYmQ=
 go.yaml.in/yaml/v3 v3.0.4/go.mod h1:DhzuOOF2ATzADvBadXxruRBLzYTpT36CKvDb3+aBEFg=
