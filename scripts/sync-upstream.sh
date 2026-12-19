@@ -46,6 +46,18 @@ output() {
     return 0
 }
 
+# Directory of the PocketBase source at the version in go.mod. `go list -m`
+# reports an empty Dir for a module that is not in the module cache yet (a
+# cold CI cache: the no-op runs never download anything), so download first.
+pb_dir() {
+    local dir
+    go mod download "$PB"
+    dir="$(go list -m -f '{{.Dir}}' "$PB")"
+    [ -f "$dir/examples/base/main.go" ] || \
+        die "no examples/base/main.go in the $PB module dir (\"$dir\")"
+    echo "$dir"
+}
+
 cd "$(git rev-parse --show-toplevel)"
 
 [ -z "$(git status --porcelain --untracked-files=no)" ] || \
@@ -64,7 +76,8 @@ if [ "$current" != "$latest" ]; then
     tmp="$(mktemp -d)"
     trap 'rm -rf "$tmp"' EXIT
 
-    cp "$(go list -m -f '{{.Dir}}' "$PB")/examples/base/main.go" "$tmp/main.go.old"
+    old_dir="$(pb_dir)"
+    cp "$old_dir/examples/base/main.go" "$tmp/main.go.old"
 
     echo "==> go get $PB@$latest + plugins@latest"
     go get "$PB@$latest" "${PLUGINS[@]/%/@latest}"
@@ -78,8 +91,9 @@ if [ "$current" != "$latest" ]; then
     # main.go is upstream's examples/base/main.go + the velabase changes,
     # so carry over whatever upstream changed between the two versions
     echo "==> merging upstream examples/base/main.go changes"
+    new_dir="$(pb_dir)"
     git merge-file -L main.go -L "upstream $current" -L "upstream $latest" \
-        main.go "$tmp/main.go.old" "$(go list -m -f '{{.Dir}}' "$PB")/examples/base/main.go" || \
+        main.go "$tmp/main.go.old" "$new_dir/examples/base/main.go" || \
         die "conflict merging upstream examples/base/main.go into main.go (resolve, commit, re-run)"
     gofmt -l main.go | grep -q . && die "merged main.go is not gofmt-ed"
 
